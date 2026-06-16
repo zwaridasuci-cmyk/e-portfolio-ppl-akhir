@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Portfolio PPL PPG BK | 3 Siklus</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#2563eb', // Blue-600
+                        secondary: '#1e40af', // Blue-800
+                        accent: '#38bdf8', // Light blue
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .tab-content { display: none; animation: fadeIn 0.5s; }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 top-0 bg-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <img src="logo-ppg.png" 
+         alt="Logo PPL Terbimbing" 
+         class="h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-105" 
+    />
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="#beranda" class="text-slate-600 hover:text-primary font-medium transition">Beranda</a>
+                    <a href="#profil" class="text-slate-600 hover:text-primary font-medium transition">Profil</a>
+                    <a href="#siklus" class="text-slate-600 hover:text-primary font-medium transition">Laporan 3 Siklus</a>
+                    <a href="#Refleksi" class="text-slate-600 hover:text-primary font-medium transition">Refleksi PPL</a>
+                    <a href="#galeri" class="text-slate-600 hover:text-primary font-medium transition">Galeri</a>
+                    <a href="#kontak" class="bg-primary hover:bg-secondary text-white px-4 py-2 rounded-lg font-medium transition shadow-sm">Hubungi Saya</a>
+                </div>
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-slate-600 hover:text-primary focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 pb-4">
+            <a href="#beranda" class="block px-4 py-2 text-slate-600 hover:bg-slate-50 hover:text-primary">Beranda</a>
+            <a href="#profil" class="block px-4 py-2 text-slate-600 hover:bg-slate-50 hover:text-primary">Profil</a>
+            <a href="#siklus" class="block px-4 py-2 text-slate-600 hover:bg-slate-50 hover:text-primary">Laporan 3 Siklus</a>
+	    <a href="#Refleksi" class="block px-4 py-2 text-slate-600 hover:bg-slate-50 hover:text-primary">Refleksi</a>
+            <a href="#galeri" class="block px-4 py-2 text-slate-600 hover:bg-slate-50 hover:text-primary">Galeri</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="beranda" class="pt-28 pb-16 md:pt-32 md:pb-24 bg-gradient-to-br from-slate-50 to-blue-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col-reverse md:flex-row items-center gap-10">
+            <div class="w-full md:w-1/2 text-center md:text-left">
+                <span class="inline-block py-1 px-3 rounded-full bg-blue-100 text-primary font-semibold text-sm mb-4">Pendidikan Profesi Guru (Calon Guru)</span>
+                <h1 class="text-4xl md:text-5xl font-extrabold text-slate-900 leading-tight mb-4">
+                    E-Portfolio Praktik Pengalaman Lapangan
+                </h1>
+                <h2 class="text-2xl font-bold text-primary mb-4">Bimbingan dan Konseling</h2>
+                <p class="text-lg text-slate-600 mb-8 leading-relaxed">
+                    Kumpulan artefak, perangkat layanan, dokumentasi, dan refleksi selama melaksanakan PPL PPG di sekolah mitra.
+                </p>
+                <div class="flex flex-wrap justify-center md:justify-start gap-4">
+                    <a href="#siklus" class="bg-primary hover:bg-secondary text-white px-6 py-3 rounded-lg font-medium transition shadow-lg shadow-blue-500/30 flex items-center gap-2">
+                        <i class="fas fa-folder-open"></i> Lihat Siklus PPL
+                    </a>
+                    </p>
+                    <a href="#profil" class="bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 px-6 py-3 rounded-lg font-medium transition shadow-sm flex items-center gap-2">
+                        <i class="fas fa-user"></i> Profil Mahasiswa
+                    </a>
+                </div>
+            </div>
+            <div class="w-full md:w-1/2 flex justify-center">
+                <div class="relative w-72 h-72 md:w-96 md:h-96">
+                    <div class="absolute inset-0 bg-primary rounded-full opacity-10 animate-pulse"></div>
+                    <img src="foto-profil1.jpg" alt="Guru BK" class="w-full h-full object-cover rounded-full shadow-2xl border-4 border-white relative z-10">
+                    <!-- Badge -->
+                    <div class="absolute bottom-4 right-4 bg-white p-3 rounded-xl shadow-lg border border-slate-100 z-20 flex items-center gap-3">
+                        <div class="bg-green-100 p-2 rounded-full text-green-600">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-slate-500 font-medium">Status PPL</p>
+                            <p class="text-sm font-bold text-slate-800">Selesai</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Profile Section -->
+    <section id="profil" class="py-16 md:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">Profil Mahasiswa</h2>
+                <div class="w-20 h-1 bg-primary mx-auto rounded-full mb-4"></div>
+                <p class="text-slate-600">Informasi mengenai pelaksana Praktik Pengalaman Lapangan (PPL).</p>
+            </div>
+
+            <div class="bg-slate-50 rounded-2xl shadow-sm border border-slate-100 p-8 md:p-12 flex flex-col md:flex-row gap-10 items-center">
+                <div class="w-full md:w-1/3 flex justify-center">
+                    <img src="foto-profil.jpg" alt="Foto Profil" class="w-48 h-48 md:w-64 md:h-64 object-cover rounded-2xl shadow-md">
+                </div>
+                <div class="w-full md:w-2/3">
+                    <h3 class="text-2xl font-bold text-slate-900 mb-2">Zwarida Suci Zulfatia, S.Pd.</h3>
+                    <p class="text-primary font-medium mb-4">Mahasiswa PPG Bimbingan dan Konseling</p>
+                    
+                    <p class="text-slate-600 text-sm leading-relaxed mb-8 border-l-4 border-primary pl-4">
+                        Zwarida Suci Zulfatia merupakan seorang calon guru Bimbingan dan Konseling yang berasal dari Polewali Mandar, Sulawesi Barat. Ia memiliki ketertarikan yang kuat dalam bidang pengembangan diri dan kesehatan mental, khususnya dalam membantu peserta didik memahami potensi serta mengatasi berbagai permasalahan pribadi dan sosial. Sebagai calon pendidik profesional, Saya berkomitmen untuk mengembangkan kemampuan dalam memberikan layanan konseling yang empatik, komunikatif, dan beretika. Ia bercita-cita menjadi guru Bimbingan dan Konseling yang mampu memberikan kontribusi positif dalam membentuk generasi yang mandiri, percaya diri, dan memiliki kesejahteraan psikologis yang baik.
+                    </p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-y-4 gap-x-8 text-slate-700">
+                        <div class="flex items-start gap-3">
+                            <i class="fas fa-id-card text-slate-400 mt-1"></i>
+                            <div>
+                                <p class="text-xs text-slate-500 font-medium uppercase tracking-wider">NIM</p>
+                                <p class="font-medium">2590204950907</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i class="fas fa-university text-slate-400 mt-1"></i>
+                            <div>
+                                <p class="text-xs text-slate-500 font-medium uppercase tracking-wider">LPTK Penyelenggara</p>
+                                <p class="font-medium">Universitas Negeri Makassar</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i class="fas fa-map-marker-alt text-slate-400 mt-1"></i>
+                            <div>
+                                <p class="text-xs text-slate-500 font-medium uppercase tracking-wider">Asal Daerah</p>
+                                <p class="font-medium">Polewali Mandar</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i class="fas fa-school text-slate-400 mt-1"></i>
+                            <div>
+                                <p class="text-xs text-slate-500 font-medium uppercase tracking-wider">Sekolah Mitra (PPL)</p>
+                                <p class="font-medium">SMK Negeri 3 Makassar</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i class="fas fa-chalkboard-teacher text-slate-400 mt-1"></i>
+                            <div>
+                                <p class="text-xs text-slate-500 font-medium uppercase tracking-wider">Dosen Pembimbing Lapangan</p>
+                                <p class="font-medium">M. Amirullah, S.Pd., M.Pd</p>
+                                <p class="text-sm text-slate-500 mb-2">NIP. 199205152022031008</p>
+                                
+                                <p class="text-xs text-slate-500 font-medium uppercase tracking-wider border-t border-slate-100 pt-2 mt-1">Guru Pamong</p>
+                                <p class="font-medium">Nasratul Khumaerah, S.Pd., M.Pd., Gr</p>
+                                <p class="text-sm text-slate-500">NIP. 198901012022212040</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Inspirasi dan Tujuan -->
+                    <div class="mt-8 pt-8 border-t border-slate-200 grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-blue-50/50 p-5 rounded-xl border border-blue-100 hover:shadow-md transition duration-300">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="w-10 h-10 rounded-full bg-blue-100 text-primary flex items-center justify-center">
+                                    <i class="fas fa-lightbulb text-lg"></i>
+                                </div>
+                                <h4 class="font-bold text-slate-800">Inspirasi Menjadi Guru</h4>
+                            </div>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Inspirasi saya sebagai calon guru Bimbingan dan Konseling berawal dari keinginan untuk membantu peserta didik memahami diri mereka serta menghadapi berbagai permasalahan hidup dengan lebih baik. Saya ingin menjadi sosok yang dapat mendengarkan tanpa menghakimi, memberikan dukungan, dan membimbing siswa menemukan potensi diri mereka. Latar belakang saya juga membentuk rasa empati dan kepedulian sosial, sehingga saya terdorong untuk berkontribusi dalam menciptakan lingkungan yang aman, nyaman, dan mendukung perkembangan mental serta emosional siswa.
+                            </p>
+                        </div>
+                        <div class="bg-green-50/50 p-5 rounded-xl border border-green-100 hover:shadow-md transition duration-300">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="w-10 h-10 rounded-full bg-green-100 text-green-600 flex items-center justify-center">
+                                    <i class="fas fa-bullseye text-lg"></i>
+                                </div>
+                                <h4 class="font-bold text-slate-800">Tujuan Profesional</h4>
+                            </div>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Tujuan saya menjadi guru profesional adalah untuk memberikan layanan pendidikan yang berkualitas serta membantu peserta didik berkembang secara optimal, baik dari segi akademik, pribadi, maupun sosial. Saya ingin menjadi pendidik yang kompeten, beretika, dan mampu menciptakan lingkungan belajar yang aman serta mendukung. Selain itu, saya bertujuan membimbing siswa agar mampu mengenali potensi diri, mengambil keputusan yang tepat, dan menghadapi tantangan kehidupan dengan percaya diri serta tanggung jawab.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Siklus Section (Tabs) -->
+    <section id="siklus" class="py-16 md:py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">Laporan Pelaksanaan 3 Siklus</h2>
+                <div class="w-20 h-1 bg-primary mx-auto rounded-full mb-4"></div>
+                <p class="text-slate-600">Dokumentasi perangkat, pelaksanaan, dan evaluasi layanan Bimbingan dan Konseling pada setiap siklus PPL.</p>
+            </div>
+
+            <!-- Tab Buttons -->
+            <div class="flex flex-wrap justify-center mb-8 gap-2 bg-white p-2 rounded-xl shadow-sm border border-slate-100 max-w-fit mx-auto">
+                <button onclick="openTab('siklus1')" id="btn-siklus1" class="tab-btn px-6 py-3 rounded-lg font-semibold text-sm md:text-base transition-all duration-300 bg-primary text-white shadow-md">
+                    Siklus 1
+                </button>
+                <button onclick="openTab('siklus2')" id="btn-siklus2" class="tab-btn px-6 py-3 rounded-lg font-semibold text-sm md:text-base transition-all duration-300 text-slate-600 hover:bg-slate-100">
+                    Siklus 2
+                </button>
+                <button onclick="openTab('siklus3')" id="btn-siklus3" class="tab-btn px-6 py-3 rounded-lg font-semibold text-sm md:text-base transition-all duration-300 text-slate-600 hover:bg-slate-100">
+                    Siklus 3
+                </button>
+            </div>
+
+            <!-- Tab Content: Siklus 1 -->
+            <div id="siklus1" class="tab-content active">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="bg-blue-600 text-white p-6 flex flex-col md:flex-row justify-between items-center gap-4">
+                        <div>
+                            <h3 class="text-2xl font-bold">Siklus 1: Bimbingan Klasikal</h3>
+                            <p class="text-blue-100 mt-1">Topik: Siswa SMK Harus Kreatif dan Inovatif</p>
+                        </div>
+                        <div class="bg-white/20 px-4 py-2 rounded-lg backdrop-blur-sm">
+                            <i class="fas fa-users text-xl mr-2"></i> Kelas X
+                        </div>
+                    </div>
+                    
+                    <div class="p-6 md:p-8 grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <!-- Perencanaan -->
+                        <div class="bg-slate-50 p-6 rounded-xl border border-slate-100 hover:shadow-md transition">
+                            <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-lg flex items-center justify-center text-xl mb-4">
+                                <i class="fas fa-file-alt"></i>
+                            </div>
+                            <h4 class="text-lg font-bold text-slate-800 mb-2">Perencanaan (Plan)</h4>
+                            <p class="text-sm text-slate-600 mb-4">Penyusunan Rencana Pelaksanaan Layanan (RPL), materi, media, LKPD, dan instrumen evaluasi berdasarkan AKPD.</p>
+                            <ul class="space-y-2 mb-6">
+                                <li class="flex items-center text-sm text-slate-700"><i class="fas fa-check text-green-500 mr-2"></i> Hasil Asesmen (AKPD)</li>
+                                <li class="flex items-center text-sm text-slate-700"><i class="fas fa-check text-green-500 mr-2"></i> RPL Bimbingan Klasikal</li>
+                                <li class="flex items-center text-sm text-slate-700"><i class="fas fa-check text-green-500 mr-2"></i> Media Interaktif (Canva/PPT)</li>
+                            </ul>
+                            <a href="https://drive.google.com/drive/folders/1w6FqbeeOhxZ8c2CairYcMW2pFCnf9PgY?usp=sharing" class="block w-full text-center bg-white border border-primary text-primary hover:bg-blue-50 py-2 rounded-md font-medium transition text-sm">
+                                <i class="fas fa-download mr-1"></i> Unduh Perangkat
+                            </a>
+                        </div>
+
+                        <!-- Pelaksanaan -->
+                        <div class="bg-slate-50 p-6 rounded-xl border border-slate-100 hover:shadow-md transition">
+                            <div class="w-12 h-12 bg-green-100 text-green-600 rounded-lg flex items-center justify-center text-xl mb-4">
+                                <i class="fas fa-video"></i>
+                            </div>
+                            <h4 class="text-lg font-bold text-slate-800 mb-2">Pelaksanaan (Do)</h4>
+                            <p class="text-sm text-slate-600 mb-4">Implementasi layanan klasikal di kelas, direkam secara utuh dan diedit menjadi video berdurasi 15-20 menit.</p>
+                            
+                            <div class="relative rounded-lg overflow-hidden mb-4 group cursor-pointer bg-slate-200">
+                                <img src="https://youtu.be/atxwa6-jUzM?si=XJGbxawmt7P6ew24" alt="Thumbnail Video" class="w-full h-32 object-cover group-hover:scale-105 transition duration-300 opacity-80">
+                                <div class="absolute inset-0 flex items-center justify-center">
+                                    <div class="w-10 h-10 bg-red-600 rounded-full flex items-center justify-center text-white shadow-lg group-hover:bg-red-700 transition">
+                                        <i class="fas fa-play ml-1"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <a href="#" class="block w-full text-center bg-white border border-primary text-primary hover:bg-blue-50 py-2 rounded-md font-medium transition text-sm">
+                                <i class="fab fa-youtube mr-1"></i> Tonton Video PPL
+                            </a>
+                        </div>
+
+                        <!-- Evaluasi -->
+                        <div class="bg-slate-50 p-6 rounded-xl border border-slate-100 hover:shadow-md transition">
+                            <div class="w-12 h-12 bg-purple-100 text-purple-600 rounded-lg flex items-center justify-center text-xl mb-4">
+                                <i class="fas fa-clipboard-check"></i>
+                            </div>
+                            <h4 class="text-lg font-bold text-slate-800 mb-2">Refleksi & RTL (See)</h4>
+                            <p class="text-sm text-slate-600 mb-4">Analisis hasil evaluasi proses dan hasil, jurnal refleksi mengajar, serta Rencana Tindak Lanjut (RTL).</p>
+                            <ul class="space-y-2 mb-6">
+                                <li class="flex items-center text-sm text-slate-700"><i class="fas fa-chart-bar text-primary mr-2"></i> Hasil Evaluasi Proses</li>
+                                <li class="flex items-center text-sm text-slate-700"><i class="fas fa-chart-pie text-primary mr-2"></i> Hasil Evaluasi Hasil</li>
+                                <li class="flex items-center text-sm text-slate-700"><i class="fas fa-book-open text-primary mr-2"></i> Jurnal Refleksi Guru</li>
+                            </ul>
+                            <a href="#" class="block w-full text-center bg-white border border-primary text-primary hover:bg-blue-50 py-2 rounded-md font-medium transition text-sm">
+                                <i class="fas fa-download mr-1"></i> Unduh Laporan
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Content: Siklus 2 -->
+            <div id="siklus2" class="tab-content">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="bg-teal-600 text-white p-6 flex flex-col md:flex-row justify-between items-center gap-4">
+                        <div>
+                            <h3 class="text-2xl font-bold">Siklus 2: Konseling Individual</h3>
+                            <p class="text-teal-100 mt-1">Pendekatan:ACT (Mengatasi Insecurity pada Siswa)</p>
+                        </div>
+                        <div class="bg-white/20 px-4 py-2 rounded-lg backdrop-blur-sm">
+                            <i class="fas fa-user text-xl mr-2"></i> Konseli: Siswa Kls XI
+                        </div>
+                    </div>
+                    
+                    <div class="p-6 md:p-8 grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="bg-slate-50 p-6 rounded-xl border border-slate-100 hover:shadow-md transition">
+                            <div class="w-12 h-12 bg-teal-100 text-teal-600 rounded-lg flex items-center justify-center text-xl mb-4">
+                                <i class="fas fa-file-signature"></i>
+                            </div>
+                            <h4 class="text-lg font-bold text-slate-800 mb-2">Tahap Persiapan</h4>
+                            <p class="text-sm text-slate-600 mb-4">Identifikasi masalah (pengumpulan data/sosiometri/wawancara) dan penyusunan RPL Konseling Individual.</p>
+                            <ul class="space-y-2 mb-6">
+                                <li class="flex items-center text-sm text-slate-700"><i class="fas fa-check text-teal-500 mr-2"></i> Laporan Identifikasi Kasus</li>
+                                <li class="flex items-center text-sm text-slate-700"><i class="fas fa-check text-teal-500 mr-2"></i> RPL Konseling Individual</li>
+                                <li class="flex items-center text-sm text-slate-700"><i class="fas fa-check text-teal-500 mr-2"></i> Instrumen Evaluasi Konseling</li>
+                            </ul>
+                            <a href="https://drive.google.com/drive/folders/1znZNuv-qHDEwVkI_0HV_P6Pfb1OvhINz?usp=sharing" class="block w-full text-center bg-white border border-teal-600 text-teal-600 hover:bg-teal-50 py-2 rounded-md font-medium transition text-sm">
+                                <i class="fas fa-download mr-1"></i> Unduh Perangkat
+                            </a>
+                        </div>
+
+                        <div class="bg-slate-50 p-6 rounded-xl border border-slate-100 hover:shadow-md transition">
+                            <div class="w-12 h-12 bg-teal-100 text-teal-600 rounded-lg flex items-center justify-center text-xl mb-4">
+                                <i class="fas fa-comments"></i>
+                            </div>
+                            <h4 class="text-lg font-bold text-slate-800 mb-2">Pelaksanaan Konseling</h4>
+                            <p class="text-sm text-slate-600 mb-4">Proses konseling dengan penerapan teknik cognitive defusion.</p>
+                            
+                            <div class="relative rounded-lg overflow-hidden mb-4 group cursor-pointer bg-slate-200">
+                                <img src="https://youtu.be/O8JA5UnOb1U?si=JO0iauXMzfxJlAiT" alt="Thumbnail Video" class="w-full h-32 object-cover group-hover:scale-105 transition duration-300 opacity-80 blur-[1px]">
+                                <div class="absolute inset-0 flex items-center justify-center">
+                                    <div class="w-10 h-10 bg-teal-600 rounded-full flex items-center justify-center text-white shadow-lg group-hover:bg-teal-700 transition">
+                                        <i class="fas fa-play ml-1"></i>
+                                    </div>
+                                </div>
+                                <div class="absolute bottom-2 right-2 bg-black/70 text-white text-xs px-2 py-1 rounded">Privasi Terjaga</div>
+                            </div>
+                            
+                            <a href="#" class="block w-full text-center bg-white border border-teal-600 text-teal-600 hover:bg-teal-50 py-2 rounded-md font-medium transition text-sm">
+                                <i class="fab fa-youtube mr-1"></i> Tonton Video PPL
+                            </a>
+                        </div>
+
+                        <div class="bg-slate-50 p-6 rounded-xl border border-slate-100 hover:shadow-md transition">
+                            <div class="w-12 h-12 bg-teal-100 text-teal-600 rounded-lg flex items-center justify-center text-xl mb-4">
+                                <i class="fas fa-search-plus"></i>
+                            </div>
+                            <h4 class="text-lg font-bold text-slate-800 mb-2">Analisis & Tindak Lanjut</h4>
+                            <p class="text-sm text-slate-600 mb-4">Verbatim konseling, evaluasi kepuasan konseli (LAISEG, LAIJAPEN), dan rencana tindak lanjut / referral.</p>
+                            <ul class="space-y-2 mb-6">
+                                <li class="flex items-center text-sm text-slate-700"><i class="fas fa-file-word text-teal-600 mr-2"></i> Transkrip Verbatim</li>
+                                <li class="flex items-center text-sm text-slate-700"><i class="fas fa-chart-bar text-teal-600 mr-2"></i> Lembar Evaluasi & Kepuasan</li>
+                                <li class="flex items-center text-sm text-slate-700"><i class="fas fa-arrow-right text-teal-600 mr-2"></i> Rencana Tindak Lanjut</li>
+                            </ul>
+                            <a href="#" class="block w-full text-center bg-white border border-teal-600 text-teal-600 hover:bg-teal-50 py-2 rounded-md font-medium transition text-sm">
+                                <i class="fas fa-download mr-1"></i> Unduh Laporan
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Content: Siklus 3 -->
+            <div id="siklus3" class="tab-content">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="bg-orange-500 text-white p-6 flex flex-col md:flex-row justify-between items-center gap-4">
+                        <div>
+                            <h3 class="text-2xl font-bold">Siklus 3: Bimbingan Kelompok / Konseling Kelompok</h3>
+                            <p class="text-orange-100 mt-1">Topik: Upgrade Diri: Jadi Siswa SMK Kreatif, Percaya Diri, dan Siap Bersaing”</p>
+                        </div>
+                        <div class="bg-white/20 px-4 py-2 rounded-lg backdrop-blur-sm">
+                            <i class="fas fa-users-cog text-xl mr-2"></i> Anggota: 8-10 Siswa
+                        </div>
+                    </div>
+                    
+                    <div class="p-6 md:p-8 grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="bg-slate-50 p-6 rounded-xl border border-slate-100 hover:shadow-md transition">
+                            <div class="w-12 h-12 bg-orange-100 text-orange-500 rounded-lg flex items-center justify-center text-xl mb-4">
+                                <i class="fas fa-sitemap"></i>
+                            </div>
+                            <h4 class="text-lg font-bold text-slate-800 mb-2">Pembentukan Kelompok</h4>
+                            <p class="text-sm text-slate-600 mb-4">Identifikasi anggota kelompok berdasarkan kebutuhan umum (BKP) atau masalah homogen (KKP). Penyusunan RPL Kelompok.</p>
+                            <ul class="space-y-2 mb-6">
+                                <li class="flex items-center text-sm text-slate-700"><i class="fas fa-check text-orange-500 mr-2"></i> Sosiogram / Data Dasar</li>
+                                <li class="flex items-center text-sm text-slate-700"><i class="fas fa-check text-orange-500 mr-2"></i> RPL Bimbingan/Konseling Kel.</li>
+                                <li class="flex items-center text-sm text-slate-700"><i class="fas fa-check text-orange-500 mr-2"></i> Skenario Permainan/Ice Breaking</li>
+                            </ul>
+                            <a href="https://drive.google.com/drive/folders/1PZV6PWQgiFe2yXqbqERbL2V1gclqUY4S?usp=sharing" class="block w-full text-center bg-white border border-orange-500 text-orange-500 hover:bg-orange-50 py-2 rounded-md font-medium transition text-sm">
+                                <i class="fas fa-download mr-1"></i> Unduh Perangkat
+                            </a>
+                        </div>
+
+                        <div class="bg-slate-50 p-6 rounded-xl border border-slate-100 hover:shadow-md transition">
+                            <div class="w-12 h-12 bg-orange-100 text-orange-500 rounded-lg flex items-center justify-center text-xl mb-4">
+                                <i class="fas fa-people-arrows"></i>
+                            </div>
+                            <h4 class="text-lg font-bold text-slate-800 mb-2">Dinamika Kelompok</h4>
+                            <p class="text-sm text-slate-600 mb-4">Pelaksanaan tahapan kelompok: Pembentukan, Peralihan, Kegiatan, dan Pengakhiran.</p>
+                            
+                            <div class="relative rounded-lg overflow-hidden mb-4 group cursor-pointer bg-slate-200">
+                                <img src="https://youtu.be/-ZRcExN6ejg?si=ruOwD1dWU9PI6vDZ" alt="Thumbnail Video" class="w-full h-32 object-cover group-hover:scale-105 transition duration-300 opacity-80">
+                                <div class="absolute inset-0 flex items-center justify-center">
+                                    <div class="w-10 h-10 bg-orange-500 rounded-full flex items-center justify-center text-white shadow-lg group-hover:bg-orange-600 transition">
+                                        <i class="fas fa-play ml-1"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <a href="#" class="block w-full text-center bg-white border border-orange-500 text-orange-500 hover:bg-orange-50 py-2 rounded-md font-medium transition text-sm">
+                                <i class="fab fa-youtube mr-1"></i> Tonton Video PPL
+                            </a>
+                        </div>
+
+                        <div class="bg-slate-50 p-6 rounded-xl border border-slate-100 hover:shadow-md transition">
+                            <div class="w-12 h-12 bg-orange-100 text-orange-500 rounded-lg flex items-center justify-center text-xl mb-4">
+                                <i class="fas fa-sync-alt"></i>
+                            </div>
+                            <h4 class="text-lg font-bold text-slate-800 mb-2">Evaluasi & BMB3</h4>
+                            <p class="text-sm text-slate-600 mb-4">Penilaian proses dinamika kelompok, penilaian hasil BMB3 (Berpikir, Merasa, Bersikap, Bertindak, Bertanggungjawab).</p>
+                            <ul class="space-y-2 mb-6">
+                                <li class="flex items-center text-sm text-slate-700"><i class="fas fa-chart-line text-orange-500 mr-2"></i> Hasil Evaluasi Proses</li>
+                                <li class="flex items-center text-sm text-slate-700"><i class="fas fa-clipboard-list text-orange-500 mr-2"></i> Hasil Evaluasi BMB3</li>
+                                <li class="flex items-center text-sm text-slate-700"><i class="fas fa-star text-orange-500 mr-2"></i> Refleksi Pelaksanaan PPL 3</li>
+                            </ul>
+                            <a href="#" class="block w-full text-center bg-white border border-orange-500 text-orange-500 hover:bg-orange-50 py-2 rounded-md font-medium transition text-sm">
+                                <i class="fas fa-download mr-1"></i> Unduh Laporan
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>      
+ 		<!-- Refleksi PPL -->
+                    <div class="mt-8 pt-8 border-t border-slate-200 grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-blue-50/50 p-5 rounded-xl border border-blue-100 hover:shadow-md transition duration-300">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="w-10 h-10 rounded-full bg-blue-100 text-primary flex items-center justify-center">
+                                    <i class="fas fa-lightbulb text-lg"></i>
+                                </div>
+                                <h4 class="font-bold text-slate-800">Refleksi</h4>
+                            </div>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Melalui rangkaian PPL di sekolah mitra, saya melaksanakan pelayanan bimbingan dan konseling menggunakan pendekatan hybrid—memadukan efisiensi situs Guru BK Konselor dengan administrasi manual—yang diawali dengan asesmen kebutuhan menggunakan instrumen AKPD untuk memetakan problem nyata siswa Kelas X. Hasil asesmen mengungkap adanya isu prioritas berupa rendahnya rasa aman psikologis di kelas, potensi perundungan digital, serta gejala kejenuhan belajar (learning burnout).
+                            </p>
+                        </div>
+                        <div class="bg-green-50/50 p-5 rounded-xl border border-green-100 hover:shadow-md transition duration-300">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="w-10 h-10 rounded-full bg-green-100 text-green-600 flex items-center justify-center">
+                                    <i class="fas fa-bullseye text-lg"></i>
+                                </div>
+                                <h4 class="font-bold text-slate-800">Refleski 3 Siklus</h4>
+                            </div>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Guna mengatasi hal tersebut, saya mengimplementasikan tiga siklus inovasi layanan: dimulai dari Bimbingan Klasikal (Siklus 1) bertema komunikasi asertif lewat teknik Refleksi Anonim digital guna memitigasi kecemasan sosial siswa; dilanjutkan Konseling Kelompok (Siklus 2) menggunakan media Kartu Situasi untuk memecah polarisasi kelompok di kelas; dan diakhiri dengan Konseling Individu (Siklus 3) menerapkan teknik reframing untuk memulihkan motivasi belajar siswa yang mengalami burnout. Berdasarkan evaluasi proses dan hasil, intervensi ini terbukti efektif meningkatkan partisipasi aktif siswa serta memperbaiki iklim sosial kelas. Pengalaman profesional ini menyadarkan saya bahwa guru BK seutuhnya adalah arsitek iklim psikologis yang bertanggung jawab menciptakan ruang aman emosional yang humanis demi mengoptimalkan seluruh aspek perkembangan peserta didik.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>    
+        </div>
+    </section>
+
+    <!-- Galeri Artefak -->
+    <section id="galeri" class="py-16 md:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">Galeri Dokumentasi & Artefak</h2>
+                <div class="w-20 h-1 bg-primary mx-auto rounded-full mb-4"></div>
+                <p class="text-slate-600">Beberapa momen penting dan produk (media/karya siswa) selama masa Praktik Pengalaman Lapangan (PPL).</p>
+            </div>
+
+            <!-- Grid Foto -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="group relative overflow-hidden rounded-xl bg-slate-200 aspect-square">
+                    <img src="dokumentasi2.jpeg" alt="Kegiatan Klasikal" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-4">
+                        <p class="text-white font-medium text-sm">Layanan Klasikal di Kelas</p>
+                    </div>
+                </div>
+                <div class="group relative overflow-hidden rounded-xl bg-slate-200 aspect-square">
+                    <img src="dokumentasi5.jpeg" alt="Bimbingan Kelompok" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-4">
+                        <p class="text-white font-medium text-sm">Dinamika Kelompok</p>
+                    </div>
+                </div>
+                <div class="group relative overflow-hidden rounded-xl bg-slate-200 aspect-square">
+                    <img src="dokumentasi12.jpeg" alt="Ujian" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-4">
+                        <p class="text-white font-medium text-sm">Pengisian AKPD</p>
+                    </div>
+                </div>
+                <div class="group relative overflow-hidden rounded-xl bg-slate-200 aspect-square">
+                    <img src="dokumentasi11.jpeg" alt="Diskusi Guru" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-4">
+                        <p class="text-white font-medium text-sm">Koordinasi dengan Guru Pamong</p>
+                    </div>
+                </div>
+                
+                <!-- Dokumentasi Tambahan -->
+                <div class="group relative overflow-hidden rounded-xl bg-slate-200 aspect-square">
+                    <img src="dokumentasi9.jpeg" alt="Konseling Individual" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-4">
+                        <p class="text-white font-medium text-sm">Dokumentasi Kegiatan</p>
+                    </div>
+                </div>
+                <div class="group relative overflow-hidden rounded-xl bg-slate-200 aspect-square">
+                    <img src="dokumentasi15.jpeg" alt="Pengembangan Media BK" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-4">
+                        <p class="text-white font-medium text-sm">Dokumentasi Kegiatan</p>
+                    </div>
+                </div>
+                <div class="group relative overflow-hidden rounded-xl bg-slate-200 aspect-square">
+                    <img src="dokumentasi3.jpeg" alt="Kolaborasi" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-4">
+                        <p class="text-white font-medium text-sm">Dokumentasi Kegiatan</p>
+                    </div>
+                </div>
+                <div class="group relative overflow-hidden rounded-xl bg-slate-200 aspect-square">
+                    <img src="dokumentasi10.jpeg" alt="Seminar/Refleksi" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-4">
+                        <p class="text-white font-medium text-sm">Dokumentasi Kegiatan</p>
+                    </div>
+                </div>
+
+
+<!-- Dokumentasi Tambahan -->
+                <div class="group relative overflow-hidden rounded-xl bg-slate-200 aspect-square">
+                    <img src="dokumentasi16.jpeg" alt="Konseling Individual" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-4">
+                        <p class="text-white font-medium text-sm">Dokumentasi Kegiatan</p>
+                    </div>
+                </div>
+                <div class="group relative overflow-hidden rounded-xl bg-slate-200 aspect-square">
+                    <img src="dokumentasi17.jpeg" alt="Pengembangan Media BK" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-4">
+                        <p class="text-white font-medium text-sm">Dokumentasi Kegiatan</p>
+                    </div>
+                </div>
+                <div class="group relative overflow-hidden rounded-xl bg-slate-200 aspect-square">
+                    <img src="dokumentasi18.jpeg" alt="Kolaborasi" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-4">
+                        <p class="text-white font-medium text-sm">Dokumentasi Kegiatan</p>
+                    </div>
+                </div>
+                <div class="group relative overflow-hidden rounded-xl bg-slate-200 aspect-square">
+                    <img src="dokumentasi13.jpeg" alt="Seminar/Refleksi" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-4">
+                        <p class="text-white font-medium text-sm">Dokumentasi Kegiatan</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-8 text-center">
+                <a href="#" class="inline-flex items-center justify-center gap-2 text-primary font-medium hover:text-secondary transition">
+                    Lihat Galeri Lengkap <i class="fas fa-arrow-right text-sm"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+        
+
+<!-- Dokumentasi Tambahan -->
+                <div class="group relative overflow-hidden rounded-xl bg-slate-200 aspect-square">
+                    <img src="dokumentasi19.jpeg" alt="Mengawasi Siswa Skorsing" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-4">
+                        <p class="text-white font-medium text-sm">Dokumentasi Kegiatan</p>
+                    </div>
+                </div>
+                <div class="group relative overflow-hidden rounded-xl bg-slate-200 aspect-square">
+                    <img src="dokumentasi20.jpeg" alt="Mengawasi Siswa Skorsing" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-4">
+                        <p class="text-white font-medium text-sm">Dokumentasi Kegiatan</p>
+                    </div>
+                </div>
+                <div class="group relative overflow-hidden rounded-xl bg-slate-200 aspect-square">
+                    <img src="dokumentasi21.jpeg" alt="Layanan Klasikal" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-4">
+                        <p class="text-white font-medium text-sm">Dokumentasi Kegiatan</p>
+                    </div>
+                </div>
+                <div class="group relative overflow-hidden rounded-xl bg-slate-200 aspect-square">
+                    <img src="dokumentasi22.jpeg" alt="Monitoring 2" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-4">
+                        <p class="text-white font-medium text-sm">Dokumentasi Kegiatan</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-8 text-center">
+                <a href="#" class="inline-flex items-center justify-center gap-2 text-primary font-medium hover:text-secondary transition">
+                    Lihat Galeri Lengkap <i class="fas fa-arrow-right text-sm"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer & Contact -->
+    <footer id="kontak" class="bg-slate-900 text-white py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-user-graduate text-accent text-2xl mr-2"></i>
+                        <span class="font-bold text-xl tracking-tight">Portofolio<span class="text-accent">BK</span></span>
+                    </div>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                        Website ini merupakan bentuk rekam jejak digital (E-Portfolio) pelaksanaan Praktik Pengalaman Lapangan (PPL) Mahasiswa PPG Bimbingan dan Konseling.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 hover:bg-primary hover:text-white transition"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 hover:bg-primary hover:text-white transition"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 hover:bg-primary hover:text-white transition"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4 border-b border-slate-700 pb-2 inline-block">Tautan Cepat</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#beranda" class="text-slate-400 hover:text-accent text-sm transition"><i class="fas fa-chevron-right text-xs mr-2"></i> Beranda</a></li>
+                        <li><a href="#profil" class="text-slate-400 hover:text-accent text-sm transition"><i class="fas fa-chevron-right text-xs mr-2"></i> Profil Mahasiswa</a></li>
+                        <li><a href="#siklus" class="text-slate-400 hover:text-accent text-sm transition"><i class="fas fa-chevron-right text-xs mr-2"></i> Laporan 3 Siklus</a></li>
+                        <li><a href="#galeri" class="text-slate-400 hover:text-accent text-sm transition"><i class="fas fa-chevron-right text-xs mr-2"></i> Galeri Dokumentasi</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-bold mb-4 border-b border-slate-700 pb-2 inline-block">Kontak</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-start text-slate-400 text-sm">
+                            <i class="fas fa-envelope mt-1 mr-3 text-accent"></i>
+                            <span>zwaridasuci@gmail.com</span>
+                        </li>
+                        <li class="flex items-start text-slate-400 text-sm">
+                            <i class="fas fa-phone mt-1 mr-3 text-accent"></i>
+                            <span>+62 819-4067-065</span>
+                        </li>
+                        <li class="flex items-start text-slate-400 text-sm">
+                            <i class="fas fa-map-marker-alt mt-1 mr-3 text-accent"></i>
+                            <span>Fakultas Ilmu Pendidikan, Universitas Negeri Makassar, Makassar</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="mt-12 pt-8 border-t border-slate-800 text-center text-slate-500 text-sm">
+                <p>&copy; 2026 E-Portfolio PPG Bimbingan dan Konseling. Dibuat dengan <i class="fas fa-heart text-red-500 mx-1"></i> untuk Pendidikan Indonesia.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript untuk interaksi Tab dan Mobile Menu -->
+    <script>
+        // Fungsi Tab 3 Siklus
+        function openTab(tabName) {
+            // Sembunyikan semua konten tab
+            var i, tabContent, tabBtns;
+            tabContent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabContent.length; i++) {
+                tabContent[i].classList.remove("active");
+            }
+            
+            // Reset style semua tombol
+            tabBtns = document.getElementsByClassName("tab-btn");
+            for (i = 0; i < tabBtns.length; i++) {
+                tabBtns[i].classList.remove("bg-primary", "text-white", "shadow-md");
+                tabBtns[i].classList.add("text-slate-600", "hover:bg-slate-100");
+                
+                // Tambahan: Reset warna khusus jika sebelumnya diklik (teal/orange dll)
+                tabBtns[i].classList.remove("bg-teal-600", "bg-orange-500");
+            }
+            
+            // Tampilkan konten yang dipilih
+            document.getElementById(tabName).classList.add("active");
+            
+            // Ubah style tombol yang aktif sesuai warnanya
+            var activeBtn = document.getElementById("btn-" + tabName);
+            activeBtn.classList.remove("text-slate-600", "hover:bg-slate-100");
+            
+            if(tabName === 'siklus1') {
+                activeBtn.classList.add("bg-primary", "text-white", "shadow-md");
+            } else if (tabName === 'siklus2') {
+                activeBtn.classList.add("bg-teal-600", "text-white", "shadow-md");
+            } else if (tabName === 'siklus3') {
+                activeBtn.classList.add("bg-orange-500", "text-white", "shadow-md");
+            }
+        }
+
+        // Fungsi Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Tutup menu mobile saat link diklik
+        const mobileLinks = menu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
